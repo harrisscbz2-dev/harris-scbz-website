@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Collections | HARRIS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand-logo">Harris</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="cart-status">Bag (<span id="cart-count">0</span>)</div>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h2>The Collection</h2>
+      <p>Explore ready-to-wear garments, leather goods, and hand-poured home objects.</p>
+    </div>
+
+    <!-- Category Filter Controls -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All Pieces</button>    
+    </div>
+
+    <div class="product-grid" id="product-grid">
+      <div class="product-card" data-category="All pieces">
+        <div class="product-img-wrap">
+          <img src="pic5.jpg" alt="Quater zip">
+        </div>
+        <div class="product-info">
+          <span class="product-title">Quarter zip</span>
+          <span class="product-price">Ush 70,000</span>
+        </div>
+        <button class="add-btn" onclick="addToCart('Quarter zip')">Add to Bag</button>
+      </div>
+
+      <div class="product-card" data-category="All pieces">
+        <div class="product-img-wrap">
+          <img src="pic1.jpg" alt="Henley shirt">
+        </div>
+        <div class="product-info">
+          <span class="product-title">Henley shirt</span>
+          <span class="product-price">Ush 100,000</span>
+        </div>
+        <button class="add-btn" onclick="addToCart('Henley shirt')">Add to Bag</button>
+      </div>
+
+      <div class="product-card" data-category="All pieces">
+        <div class="product-img-wrap">
+          <img src="pic3.jpg" alt="Henley shirt">
+        </div>
+        <div class="product-info">
+          <span class="product-title">Henley shirt</span>
+          <span class="product-price">Ush 120,000</span>
+        </div>
+        <button class="add-btn" onclick="addToCart('Henley shirt')">Add to Bag</button>
+      </div>
+
+      <div class="product-card" data-category="All pieces">
+        <div class="product-img-wrap">
+          <img src="13.jpg" alt="Hoodie">
+        </div>
+        <div class="product-info">
+          <span class="product-title">Hoodie</span>
+          <span class="product-price">Ush 40,000</span>
+        </div>
+        <button class="add-btn" onclick="addToCart('Hoodie')">Add to Bag</button>
+      </div>
+
+      <div class="product-card" data-category="All pieces">
+        <div class="product-img-wrap">
+          <img src="17.jpg" alt="Gentle trousers">
+        </div>
+        <div class="product-info">
+          <span class="product-title">Gentle trousers</span>
+          <span class="product-price">Ush 60,000</span>
+        </div>
+        <button class="add-btn" onclick="addToCart('Gentle trousers')">Add to Bag</button>
+      </div>
+
+      <div class="product-card" data-category="All pieces">
+        <div class="product-img-wrap">
+          <img src="12.jpg" alt="Suit">
+        </div>
+        <div class="product-info">
+          <span class="product-title">Suit</span>
+          <span class="product-price">Ush 720,000</span>
+        </div>
+        <button class="add-btn" onclick="addToCart('Suit')">Add to Bag</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="brand-logo" style="margin-bottom: 1rem;">Harris</div>
+        <p style="color: var(--text-muted); max-width: 300px;">Modern wardrobe staples and artisanal objects curated for everyday elegance.</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem; font-size: 0.9rem; text-transform: uppercase;">Navigation</h4>
+        <ul style="list-style: none; line-height: 2; color: var(--text-muted); font-size: 0.9rem;">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop All</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="contact.html">Visit & Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem; font-size: 0.9rem; text-transform: uppercase;">Flagship Hours</h4>
+        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.8;">
+          Tue – Sat: 10am – 6pm<br>
+          Sun: 12pm – 5pm<br>
+          Kisasi-Uganda
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Harris Boutique. All rights reserved.</div>
+  </footer>
+
+  <script>
+    let cartCount = parseInt(localStorage.getItem('boutiqueCart') || '0');
+    document.getElementById('cart-count').textContent = cartCount;
+
+    function addToCart(item) {
+      cartCount++;
+      localStorage.setItem('boutiqueCart', cartCount);
+      document.getElementById('cart-count').textContent = cartCount;
+      alert(item + ' added to your bag.');
+    }
+
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

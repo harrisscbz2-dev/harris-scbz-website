@@ -1,0 +1,125 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit & Contact | Harris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand-logo">Harris</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="cart-status">Bag (<span id="cart-count">0</span>)</div>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h2>Visit & Inquiries</h2>
+      <p>Book a private styling appointment or reach out regarding sizing and online orders.</p>
+    </div>
+
+    <div class="split-section" style="align-items: start;">
+      <!-- Store Details -->
+      <div style="background: var(--bg-sand); padding: 2.5rem;">
+        <h3 style="font-size: 1.8rem; margin-bottom: 1.2rem;">Working Hours</h3>
+        <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+          Kisasi-Uganda<br>
+        Uganda
+        </p>
+
+        <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Hours</h4>
+        <p style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.95rem;">
+          Tuesday – Saturday: 10:00 AM – 6:00 PM<br>
+          Sunday: 12:00 PM – 5:00 PM<br>
+          Monday: By Appointment Only
+        </p>
+
+        <h4 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Direct Contact</h4>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          info@harrisboutique.com<br>
+          +256 774664670
+        </p>
+      </div>
+
+      <!-- Inquiry Form -->
+      <form id="contact-form" onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required placeholder="Kasozi Samuel">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required placeholder="samuel@gmail.com">
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Inquiry Type</label>
+          <select id="topic">
+            <option>Private Styling Appointment</option>
+            <option>Sizing & Garment Measurements</option>
+            <option>Order Status & Returns</option>
+            <option>Press & Wholesale</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" required placeholder="How can our support team assist you?"></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+        <p id="form-feedback" style="margin-top: 1rem; color: var(--accent-terracotta); font-weight: 400; display: none;">
+          Thank you. Our boutique support team will reply within 24 hours.
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="brand-logo" style="margin-bottom: 1rem;">Harris</div>
+        <p style="color: var(--text-muted); max-width: 300px;">Modern wardrobe staples and artisanal objects curated for everyday elegance.</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem; font-size: 0.9rem; text-transform: uppercase;">Navigation</h4>
+        <ul style="list-style: none; line-height: 2; color: var(--text-muted); font-size: 0.9rem;">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop All</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="contact.html">Visit & Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom: 1rem; font-size: 0.9rem; text-transform: uppercase;">Working Hours</h4>
+        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.8;">
+          Tue – Sat: 10am – 6pm<br>
+          Sun: 12pm – 5pm<br>
+          Kisasi-Uganda
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Harris Boutique. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById('cart-count').textContent = localStorage.getItem('boutiqueCart') || '0';
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById('form-feedback').style.display = 'block';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
